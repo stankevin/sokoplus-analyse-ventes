@@ -1,0 +1,132 @@
+table _Mesures
+
+	measure 'Pont Marge' =
+			VAR m25 = CALCULATE ( [Marge Brute], Calendrier[Année] = 2025 )
+			VAR m26 = CALCULATE ( [Marge Brute], Calendrier[Année] = 2026 )
+			VAR ca25 = CALCULATE ( [CA Net], Calendrier[Année] = 2025 )
+			VAR ca26 = CALCULATE ( [CA Net], Calendrier[Année] = 2026 )
+			VAR volume = ( ca26 - ca25 ) * DIVIDE ( m25, ca25 )
+			VAR remises = - [Perte Remises 2026]
+			VAR surcout = - [Surcoût Alimentaire 2026]
+			RETURN SWITCH ( SELECTEDVALUE ( Pont[Ordre] ), 1, m25, 2, volume, 3, remises, 4, surcout, 5, m26 - m25 - volume - remises - surcout )
+		formatString: #,0
+
+	measure 'Txt CA' = IF ( ISBLANK ( [CA N-1] ), "Pas de comparaison", IF ( [Évol CA %] >= 0, "▲ ", "▼ " ) & FORMAT ( [Évol CA %], "+0.0 %;-0.0 %" ) & " vs année précédente" )
+
+	measure 'Clr CA' = IF ( [Évol CA %] < 0, "#D9480F", "#0F9D6E" )
+
+	measure 'Évol Marge %' = VAR n1 = CALCULATE ( [Marge Brute], SAMEPERIODLASTYEAR ( Calendrier[Date] ) ) RETURN DIVIDE ( [Marge Brute] - n1, n1 )
+		formatString: +0.0 %;-0.0 %
+
+	measure 'Txt Marge' = IF ( ISBLANK ( [Évol Marge %] ), "Pas de comparaison", IF ( [Évol Marge %] >= 0, "▲ ", "▼ " ) & FORMAT ( [Évol Marge %], "+0.0 %;-0.0 %" ) & " vs année précédente" )
+
+	measure 'Clr Marge' = IF ( [Évol Marge %] < 0, "#D9480F", "#0F9D6E" )
+
+	measure 'Txt Taux' = IF ( ISBLANK ( [Taux de Marge N-1] ), "Pas de comparaison", IF ( [Écart Taux de Marge (pts)] >= 0, "▲ ", "▼ " ) & FORMAT ( [Écart Taux de Marge (pts)], "+0.00;-0.00" ) & " pt vs année précédente" )
+
+	measure 'Clr Taux' = IF ( [Écart Taux de Marge (pts)] < 0, "#D9480F", "#0F9D6E" )
+
+	measure 'Txt Objectif' = FORMAT ( CALCULATE ( [CA Net], KEEPFILTERS ( Calendrier[Année] = 2026 ) ) - [Objectif CA], "+#,0;-#,0" ) & " $ vs objectif 2026"
+
+	measure 'Clr Objectif' = IF ( [Atteinte Objectif %] >= 1, "#0F9D6E", "#D9480F" )
+
+	measure 'Perte Remises 2026' =
+			VAR ref = CALCULATE ( [Taux de Remise], REMOVEFILTERS ( Clients ), REMOVEFILTERS ( Pays ), REMOVEFILTERS ( Produits ), Calendrier[Année] = 2025, Ventes[canal] = "Commercial terrain" )
+			RETURN SUMX (
+			    FILTER ( Ventes, Ventes[canal] = "Commercial terrain" && YEAR ( Ventes[date_commande] ) = 2026 && RELATED ( Clients[pays] ) IN { "Cameroun", "Sénégal" } ),
+			    MAX ( Ventes[remise_pct] - ref, 0 ) * Ventes[ca_brut]
+			)
+		formatString: #,0
+
+	measure 'Surcoût Alimentaire 2026' =
+			SUMX (
+			    CALCULATETABLE ( VALUES ( Produits[produit_id] ), KEEPFILTERS ( Produits[categorie] = "Alimentaire" ) ),
+			    VAR ratio = CALCULATE ( DIVIDE ( SUM ( Ventes[cout_total] ), SUM ( Ventes[ca_brut] ) ), REMOVEFILTERS ( Calendrier ), REMOVEFILTERS ( Clients ), REMOVEFILTERS ( Pays ), DATESBETWEEN ( Calendrier[Date], DATE ( 2026, 1, 1 ), DATE ( 2026, 6, 30 ) ) )
+			    VAR cout = CALCULATE ( SUM ( Ventes[cout_total] ), DATESBETWEEN ( Calendrier[Date], DATE ( 2026, 7, 1 ), DATE ( 2026, 12, 31 ) ) )
+			    VAR brut = CALCULATE ( SUM ( Ventes[ca_brut] ), DATESBETWEEN ( Calendrier[Date], DATE ( 2026, 7, 1 ), DATE ( 2026, 12, 31 ) ) )
+			    RETURN cout - brut * ratio
+			)
+		formatString: #,0
+
+	measure 'Impact Cumulé' = [Perte Remises 2026] + [Surcoût Alimentaire 2026]
+		formatString: #,0
+
+	measure 'Txt Impact' = "Soit " & FORMAT ( 100 * DIVIDE ( [Impact Cumulé], CALCULATE ( [CA Net], Calendrier[Année] = 2026 ) ), "0.0" ) & " pts de taux de marge"
+
+	measure 'Txt Remise' = FORMAT ( 100 * ( [Taux de Remise] - CALCULATE ( [Taux de Remise], SAMEPERIODLASTYEAR ( Calendrier[Date] ) ) ), "+0.00;-0.00" ) & " pt vs 2025"
+
+	measure 'Part CA Champions' = DIVIDE ( CALCULATE ( [CA des Segments], Segments[segment] = "Champions" ), CALCULATE ( [CA des Segments], REMOVEFILTERS ( Segments ) ) )
+		formatString: 0.0 %
+
+	measure 'Txt Champions' = FORMAT ( CALCULATE ( COUNTROWS ( Segments ), Segments[segment] = "Champions" ), "#,0" ) & " clients à fidéliser"
+
+	measure 'CA à Risque' = CALCULATE ( [CA des Segments], Segments[segment] = "À risque" )
+		formatString: #,0
+
+	measure 'Txt Risque' = FORMAT ( DIVIDE ( [CA à Risque], CALCULATE ( [CA des Segments], REMOVEFILTERS ( Segments ) ) ), "0.0 %" ) & " du CA total"
+
+	measure 'Clients Perdus' = CALCULATE ( COUNTROWS ( Segments ), Segments[segment] = "Perdus" )
+		formatString: #,0
+
+	measure 'Clr Barre Objectif' = IF ( [Atteinte Objectif %] >= 1, "#0F9D6E", "#FF7A45" )
+
+	measure 'CA Net' = SUM ( Ventes[ca_net] )
+		formatString: #,0
+
+	measure 'CA Brut' = SUM ( Ventes[ca_brut] )
+		formatString: #,0
+
+	measure 'Remises' = SUM ( Ventes[montant_remise] )
+		formatString: #,0
+
+	measure 'Marge Brute' = SUM ( Ventes[marge_brute] )
+		formatString: #,0
+
+	measure 'Nb Commandes' = DISTINCTCOUNT ( Ventes[commande_id] )
+		formatString: #,0
+
+	measure 'Clients Actifs' = DISTINCTCOUNT ( Ventes[client_id] )
+		formatString: #,0
+
+	measure 'Taux de Marge' = DIVIDE ( [Marge Brute], [CA Net] )
+		formatString: 0.00 %
+
+	measure 'Taux de Remise' = DIVIDE ( [Remises], [CA Brut] )
+		formatString: 0.0 %
+
+	measure 'Panier Moyen' = DIVIDE ( [CA Net], [Nb Commandes] )
+		formatString: #,0.00
+
+	measure 'CA N-1' = CALCULATE ( [CA Net], SAMEPERIODLASTYEAR ( Calendrier[Date] ) )
+		formatString: #,0
+
+	measure 'Taux de Marge N-1' = CALCULATE ( [Taux de Marge], SAMEPERIODLASTYEAR ( Calendrier[Date] ) )
+		formatString: 0.00 %
+
+	measure 'Évol CA %' = DIVIDE ( [CA Net] - [CA N-1], [CA N-1] )
+		formatString: +0.0 %;-0.0 %;0.0 %
+
+	measure 'Écart Taux de Marge (pts)' = IF ( NOT ISBLANK ( [Taux de Marge N-1] ), ( [Taux de Marge] - [Taux de Marge N-1] ) * 100 )
+		formatString: +0.00;-0.00;0.00
+
+	measure 'Objectif CA' = SUM ( Objectifs[objectif_ca] )
+		formatString: #,0
+
+	measure 'Atteinte Objectif %' = DIVIDE ( CALCULATE ( [CA Net], KEEPFILTERS ( Calendrier[Année] = 2026 ) ), [Objectif CA] )
+		formatString: 0.0 %
+
+	measure 'Clients à Risque' = CALCULATE ( COUNTROWS ( Segments ), Segments[segment] = "À risque" )
+		formatString: #,0
+
+	measure 'CA des Segments' = SUM ( Segments[montant] )
+		formatString: #,0
+
+	column Masque
+		isHidden
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Masque]
+
+	partition _Mesures = calculated
+		mode: import
+		source = ROW ( "Masque", 0 )

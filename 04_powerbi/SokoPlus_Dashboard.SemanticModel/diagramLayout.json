@@ -1,0 +1,113 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 856.17941566988611,
+            "y": 506.76878482938423
+          },
+          "nodeIndex": "Clients",
+          "nodeLineageTag": "a7074809-69c7-438f-9897-479d46f66e49",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 399.04354838271888
+          },
+          "nodeIndex": "Objectifs",
+          "nodeLineageTag": "a6fc35b2-75fe-47c7-9723-9bbe5627b3a2",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 986.57687716577971,
+            "y": 0
+          },
+          "nodeIndex": "Produits",
+          "nodeLineageTag": "2ea6c137-5645-4c30-8d78-8276c6aa9ce1",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1219,
+            "y": 245.08709676543782
+          },
+          "nodeIndex": "Segments",
+          "nodeLineageTag": "e618d983-fb99-47f2-a998-08c806161b22",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 618.37645520037063,
+            "y": 26.871234307170198
+          },
+          "nodeIndex": "Ventes",
+          "nodeLineageTag": "99b55bba-5024-4de4-b592-a7bdd916a11f",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 248.57687716577971,
+            "y": 132.04354838271888
+          },
+          "nodeIndex": "Calendrier",
+          "nodeLineageTag": "a0f5a915-8e1f-4284-9a7a-853085bfe091",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 340.57687716577971,
+            "y": 522.04354838271888
+          },
+          "nodeIndex": "Pays",
+          "nodeLineageTag": "2106a891-a37b-49cd-87b6-4f4f34c5002f",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Toutes les tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Toutes les tables",
+  "defaultDiagram": "Toutes les tables"
+}

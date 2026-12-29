@@ -1,0 +1,157 @@
+table Ventes
+	lineageTag: 99b55bba-5024-4de4-b592-a7bdd916a11f
+
+	column ligne_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 7f287d77-72cf-4b57-8008-ef8bb03622c8
+		summarizeBy: sum
+		sourceColumn: ligne_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column commande_id
+		dataType: string
+		lineageTag: 83cc44b9-9f4f-4370-a5da-ae585e55fe6a
+		summarizeBy: none
+		sourceColumn: commande_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_commande
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b5a166ef-6350-4102-b7a3-98bc2cf148b5
+		summarizeBy: none
+		sourceColumn: date_commande
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column client_id
+		dataType: string
+		lineageTag: 9daefdb1-0620-4378-9201-2400947727a1
+		summarizeBy: none
+		sourceColumn: client_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column produit_id
+		dataType: string
+		lineageTag: 3bf4bead-9b45-4127-b303-da03325ee6c5
+		summarizeBy: none
+		sourceColumn: produit_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column canal
+		dataType: string
+		lineageTag: c79ae058-6c57-412f-ad7e-8919961d66c2
+		summarizeBy: none
+		sourceColumn: canal
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantite
+		dataType: int64
+		formatString: 0
+		lineageTag: 48de4cec-69b3-43ae-af7d-dbf28d10dee0
+		summarizeBy: sum
+		sourceColumn: quantite
+
+		annotation SummarizationSetBy = Automatic
+
+	column prix_unitaire
+		dataType: double
+		lineageTag: 52dc08e5-8d6e-445e-91bf-626c77e86ad5
+		summarizeBy: sum
+		sourceColumn: prix_unitaire
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cout_unitaire
+		dataType: double
+		lineageTag: 01302904-281a-49b8-8b47-fa0f87fdf4cc
+		summarizeBy: sum
+		sourceColumn: cout_unitaire
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column remise_pct
+		dataType: double
+		lineageTag: 1eceba48-dd79-427c-99ec-4ee900e3e3ad
+		summarizeBy: sum
+		sourceColumn: remise_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ca_brut
+		dataType: double
+		lineageTag: a586a8ab-952f-499a-acca-4faa27c67cb9
+		summarizeBy: sum
+		sourceColumn: ca_brut
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column montant_remise
+		dataType: double
+		lineageTag: ecefaee7-8124-45c7-988f-4d055ae70b85
+		summarizeBy: sum
+		sourceColumn: montant_remise
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ca_net
+		dataType: double
+		lineageTag: a061c464-68e7-491e-849c-4b1023a812c5
+		summarizeBy: sum
+		sourceColumn: ca_net
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cout_total
+		dataType: double
+		lineageTag: 1a55fa21-24e6-471c-90c1-6dbb3104b101
+		summarizeBy: sum
+		sourceColumn: cout_total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column marge_brute
+		dataType: double
+		lineageTag: 778b8bda-b3ea-48e0-9b48-be1c8fecb68e
+		summarizeBy: sum
+		sourceColumn: marge_brute
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Ventes = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "sokoplus"),
+				    analytics_v_ventes = Source{[Schema="analytics",Item="v_ventes"]}[Data]
+				in
+				    analytics_v_ventes
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,72 @@
+table Calendrier
+	lineageTag: a0f5a915-8e1f-4284-9a7a-853085bfe091
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: General Date
+		lineageTag: 1ad284e3-0ead-48e1-a80d-2b18bf1733a3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Année
+		formatString: 0
+		lineageTag: cfc5635d-ab92-4e7d-823e-435438c84327
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Année]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mois Num'
+		formatString: 0
+		lineageTag: bb915e54-db7a-41a9-922a-b3c4438c0fe1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mois Num]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mois
+		lineageTag: 5746e1f2-f4a3-4574-9015-7cc9461e2fbd
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mois]
+		sortByColumn: 'Mois Num'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Année-Mois
+		lineageTag: ef7bcd73-7766-4668-bbd0-847c14178198
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Année-Mois]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		lineageTag: 237941da-158e-4493-98bf-842364f7598c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Trimestre]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendrier = calculated
+		mode: import
+		source =
+				
+				ADDCOLUMNS (
+				    CALENDAR ( DATE ( 2025, 1, 1 ), DATE ( 2026, 12, 31 ) ),
+				    "Année", YEAR ( [Date] ),
+				    "Mois Num", MONTH ( [Date] ),
+				    "Mois", FORMAT ( [Date], "mmm" ),
+				    "Année-Mois", FORMAT ( [Date], "yyyy-mm" ),
+				    "Trimestre", YEAR ( [Date] ) & "-T" & ROUNDUP ( MONTH ( [Date] ) / 3, 0 )
+				)
+
+	annotation PBI_Id = 648f606d3a5d4ed1a4b9cae502f20b29
+

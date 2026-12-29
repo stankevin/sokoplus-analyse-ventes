@@ -1,0 +1,72 @@
+table Clients
+	lineageTag: a7074809-69c7-438f-9897-479d46f66e49
+
+	column client_id
+		dataType: string
+		lineageTag: 0d3799cb-a681-4697-8a97-3715884e8205
+		summarizeBy: none
+		sourceColumn: client_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column nom_client
+		dataType: string
+		lineageTag: 859b6ed4-9d69-4152-9bd9-ac2a5b96df68
+		summarizeBy: none
+		sourceColumn: nom_client
+
+		annotation SummarizationSetBy = Automatic
+
+	column type_client
+		dataType: string
+		lineageTag: 5ed6dca2-8c53-42d7-96a6-36963ffc94af
+		summarizeBy: none
+		sourceColumn: type_client
+
+		annotation SummarizationSetBy = Automatic
+
+	column ville
+		dataType: string
+		lineageTag: ff1434db-c39a-4b7c-946e-7903f3c8b549
+		summarizeBy: none
+		sourceColumn: ville
+
+		annotation SummarizationSetBy = Automatic
+
+	column pays
+		dataType: string
+		lineageTag: f48bca6c-3523-4bcb-8093-09aca305a982
+		summarizeBy: none
+		sourceColumn: pays
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_inscription
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: baf07354-ac6c-4817-9efb-02e6ad682607
+		summarizeBy: none
+		sourceColumn: date_inscription
+
+		variation Variation
+			isDefault
+			relationship: 4a3034d1-7521-4bdb-aaff-1d79e6091175
+			defaultHierarchy: LocalDateTable_548b189e-0e2d-4d4d-b8bf-5a4ae28d3106.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Clients = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "sokoplus"),
+				    analytics_v_clients = Source{[Schema="analytics",Item="v_clients"]}[Data]
+				in
+				    analytics_v_clients
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

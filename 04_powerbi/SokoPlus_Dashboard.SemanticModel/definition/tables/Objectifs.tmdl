@@ -1,0 +1,53 @@
+table Objectifs
+	lineageTag: a6fc35b2-75fe-47c7-9723-9bbe5627b3a2
+
+	column pays
+		dataType: string
+		lineageTag: 2a9a8efa-eee2-4b71-bff3-660b1f958375
+		summarizeBy: none
+		sourceColumn: pays
+
+		annotation SummarizationSetBy = Automatic
+
+	column ville
+		dataType: string
+		lineageTag: 34dc8fbc-2fcd-4a49-8984-ea08a3ee077b
+		summarizeBy: none
+		sourceColumn: ville
+
+		annotation SummarizationSetBy = Automatic
+
+	column mois
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 14478ba8-d459-4da4-a566-1ff697ea7c01
+		summarizeBy: none
+		sourceColumn: mois
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column objectif_ca
+		dataType: double
+		lineageTag: afd4e4f1-db65-406f-aef2-99c27c9e320e
+		summarizeBy: sum
+		sourceColumn: objectif_ca
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Objectifs = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "sokoplus"),
+				    analytics_v_objectifs = Source{[Schema="analytics",Item="v_objectifs"]}[Data]
+				in
+				    analytics_v_objectifs
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

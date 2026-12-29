@@ -1,0 +1,17 @@
+table Pont
+
+	column Étape
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Étape]
+		sortByColumn: Ordre
+
+	column Ordre
+		isHidden
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Ordre]
+
+	partition Pont = calculated
+		mode: import
+		source = DATATABLE ( "Étape", STRING, "Ordre", INTEGER, { { "Marge 2025", 1 }, { "Volume", 2 }, { "Remises", 3 }, { "Surcoût alim.", 4 }, { "Autres", 5 } } )

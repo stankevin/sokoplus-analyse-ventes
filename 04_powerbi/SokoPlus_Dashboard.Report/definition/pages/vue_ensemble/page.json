@@ -1,0 +1,66 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+  "name": "vue_ensemble",
+  "displayName": "Vue d'ensemble",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F3F5FA'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "seg_annee",
+      "target": "combo",
+      "type": "NoFilter"
+    },
+    {
+      "source": "seg_annee",
+      "target": "objectifs",
+      "type": "NoFilter"
+    },
+    {
+      "source": "seg_canal",
+      "target": "objectifs",
+      "type": "NoFilter"
+    },
+    {
+      "source": "seg_canal",
+      "target": "kpi_obj",
+      "type": "NoFilter"
+    },
+    {
+      "source": "seg_categorie",
+      "target": "objectifs",
+      "type": "NoFilter"
+    },
+    {
+      "source": "seg_categorie",
+      "target": "kpi_obj",
+      "type": "NoFilter"
+    }
+  ]
+}

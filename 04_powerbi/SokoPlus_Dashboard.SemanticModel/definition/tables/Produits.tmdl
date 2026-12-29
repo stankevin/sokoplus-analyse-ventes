@@ -1,0 +1,68 @@
+table Produits
+	lineageTag: 2ea6c137-5645-4c30-8d78-8276c6aa9ce1
+
+	column produit_id
+		dataType: string
+		lineageTag: 9a9d46e2-afcb-4f34-bcf5-efada02e9d16
+		summarizeBy: none
+		sourceColumn: produit_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column nom_produit
+		dataType: string
+		lineageTag: d28f1612-efef-4810-a364-73e07825a0ce
+		summarizeBy: none
+		sourceColumn: nom_produit
+
+		annotation SummarizationSetBy = Automatic
+
+	column categorie
+		dataType: string
+		lineageTag: 3b0e338f-51d2-44b8-850f-1712a3e7a756
+		summarizeBy: none
+		sourceColumn: categorie
+
+		annotation SummarizationSetBy = Automatic
+
+	column fournisseur
+		dataType: string
+		lineageTag: 55d1b891-fc1a-4f19-97c3-0fc2334dafcc
+		summarizeBy: none
+		sourceColumn: fournisseur
+
+		annotation SummarizationSetBy = Automatic
+
+	column prix_achat_catalogue
+		dataType: double
+		lineageTag: 29c92251-39d7-4f71-9cc8-4130600d8d04
+		summarizeBy: none
+		sourceColumn: prix_achat_catalogue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column prix_vente_catalogue
+		dataType: double
+		lineageTag: 6d9902d8-175c-420d-95bd-dbe77738f3a8
+		summarizeBy: none
+		sourceColumn: prix_vente_catalogue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Produits = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "sokoplus"),
+				    analytics_v_produits = Source{[Schema="analytics",Item="v_produits"]}[Data]
+				in
+				    analytics_v_produits
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

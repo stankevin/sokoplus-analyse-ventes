@@ -1,0 +1,68 @@
+table Segments
+	lineageTag: e618d983-fb99-47f2-a998-08c806161b22
+
+	column client_id
+		dataType: string
+		lineageTag: 6fa3b83a-3941-4c80-83f8-9b136cd2df69
+		summarizeBy: none
+		sourceColumn: client_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column recence_j
+		dataType: int64
+		formatString: 0
+		lineageTag: e5643491-62f7-4fa7-acf0-a709520db843
+		summarizeBy: sum
+		sourceColumn: recence_j
+
+		annotation SummarizationSetBy = Automatic
+
+	column frequence
+		dataType: int64
+		formatString: 0
+		lineageTag: 80216d20-9710-46d3-893d-2a411511e004
+		summarizeBy: sum
+		sourceColumn: frequence
+
+		annotation SummarizationSetBy = Automatic
+
+	column montant
+		dataType: double
+		lineageTag: dfe217a3-fc0b-4cc6-9815-d8bc618e3989
+		summarizeBy: sum
+		sourceColumn: montant
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column score_rfm
+		dataType: string
+		lineageTag: ba9dbe73-00f3-468a-b687-93179f1907ec
+		summarizeBy: none
+		sourceColumn: score_rfm
+
+		annotation SummarizationSetBy = Automatic
+
+	column segment
+		dataType: string
+		lineageTag: cd55df16-8027-4ebe-8872-2a431266b6f3
+		summarizeBy: none
+		sourceColumn: segment
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Segments = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "sokoplus"),
+				    analytics_segments_clients = Source{[Schema="analytics",Item="segments_clients"]}[Data]
+				in
+				    analytics_segments_clients
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
